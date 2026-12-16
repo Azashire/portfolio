@@ -53,6 +53,7 @@ $projetsPharesData = $pdo->query($sql)->fetchAll();
             À la fin de mon parcours académique en informatique, mon objectif professionnel est de rejoindre une entreprise spécialisée dans le développement d'applications et de solutions informatiques. Je demeure cependant ouvert à toute opportunité liée de près ou de loin à l'informatique.<br>
         </p>
         <a href="cv"><p class="redirect">CV</p></a>
+        <a href="https://github.com/Azashire" target="_blank"><p class="redirect">GitHub</p></a>
     </section>
 
 
