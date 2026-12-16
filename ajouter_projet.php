@@ -10,6 +10,7 @@
 require_once "auth.php";
 require_once "db.php";
 require_once "vendor/autoload.php";
+require_once "upload_pdf.php";
 
 $purifierConfig = HTMLPurifier_Config::createDefault();
 $purifierConfig->set('HTML.AllowedElements', [
@@ -83,8 +84,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $erreurs[] = 'L\'image ne doit pas dépasser 5 Mo.';
 
             } else {
-                $extension   = strtolower(pathinfo($fichier['name'], PATHINFO_EXTENSION));
-                $nomFichier  = uniqid('projet_', true) . 'portfolio' . $extension;
+                $extension   = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'][$mimeReel];
+                $nomFichier  = uniqid('projet_', true) . '.' . $extension;
                 $dossierDest = __DIR__ . '/uploads/';   // __DIR__ = dossier absolu du fichier PHP courant
                 $cheminDest  = $dossierDest . $nomFichier;
 
@@ -135,20 +136,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $tempsRealFinal = $tempsReal !== '' ? $tempsReal : null;
 
+    // --- PDF : enregistré seulement si tout le reste est valide ---
+    $cheminPdf = empty($erreurs) ? enregistrerPdf($erreurs) : null;
+
     // --- Insertion en BDD ---
     if (empty($erreurs)) {
         try {
             $pdo->beginTransaction();
 
             $stmtProjet = $pdo->prepare(
-                'INSERT INTO projets (titre, desc_courte, desc_longue, image, date_realisation, nb_personnes, temps_realisation, projet_phare)
-                 VALUES (:titre, :desc_courte, :desc_longue, :image, :date_realisation, :nb_personnes, :temps_realisation, :projet_phare)'
+                'INSERT INTO projets (titre, desc_courte, desc_longue, image, pdf, date_realisation, nb_personnes, temps_realisation, projet_phare)
+                 VALUES (:titre, :desc_courte, :desc_longue, :image, :pdf, :date_realisation, :nb_personnes, :temps_realisation, :projet_phare)'
             );
             $stmtProjet->execute([
                 ':titre'             => $titre,
                 ':desc_courte'       => $descCourte,
                 ':desc_longue'       => $descLongue,
                 ':image'             => $cheminImage,
+                ':pdf'               => $cheminPdf,
                 ':date_realisation'  => $dateReal,
                 ':nb_personnes'      => $nbPersonnesInt,
                 ':temps_realisation' => $tempsRealFinal,
@@ -175,8 +180,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         } catch (PDOException $e) {
             $pdo->rollBack();
-            if ($cheminImage && file_exists(__DIR__ . 'ajouter_projet.php/' . $cheminImage)) {
-                unlink(__DIR__ . 'ajouter_projet.php/' . $cheminImage);
+            if ($cheminImage && file_exists(__DIR__ . '/' . $cheminImage)) {
+                unlink(__DIR__ . '/' . $cheminImage);
+            }
+            if ($cheminPdf && file_exists(__DIR__ . '/' . $cheminPdf)) {
+                unlink(__DIR__ . '/' . $cheminPdf);
             }
             $erreurs[] = 'Erreur lors de l\'enregistrement : ' . $e->getMessage();
         }
@@ -228,6 +236,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     id="image"
                     name="image"
                     accept="image/*"
+                    class="inputFichier">
+            </div>
+
+            <div class="champFormulaire">
+                <label for="pdf">PDF <span class="hint">(optionnel — affiché dans la modale, 20 Mo max)</span></label>
+                <input
+                    type="file"
+                    id="pdf"
+                    name="pdf"
+                    accept="application/pdf"
                     class="inputFichier">
             </div>
 

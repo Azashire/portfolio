@@ -9,11 +9,7 @@
 
 <?php
 
-session_start();
-if (!empty($_SESSION['admin_connecte'])) {
-    header('Location: ajouter_projet.php');
-    exit;
-}
+
 
 require_once "db.php";
 

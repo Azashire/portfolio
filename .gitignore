@@ -1,0 +1,26 @@
+# Identifiants base de données
+config.ini
+db.php
+
+# Fichier dangereux
+gen_hash.php
+
+# Dépendances
+vendor/
+
+# Images uploadées par l'admin
+uploads/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+/bckup
+
+#réglages IDE
+.idea/
+
+#historique des cv
+assets/cv/

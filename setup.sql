@@ -46,6 +46,7 @@ CREATE TABLE `projets` (
   `desc_longue` text NOT NULL,
   `date_ajout` datetime DEFAULT current_timestamp(),
   `image` varchar(300) DEFAULT NULL,
+  `pdf` varchar(300) DEFAULT NULL,
   `date_realisation` date NOT NULL DEFAULT '2024-01-01',
   `nb_personnes` tinyint(3) UNSIGNED DEFAULT NULL,
   `temps_realisation` varchar(128) DEFAULT NULL,
@@ -142,3 +143,25 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+
+CREATE TABLE IF NOT EXISTS cv_actuel (
+    id INT PRIMARY KEY,
+    nom_original VARCHAR(255) NOT NULL,
+    nom_fichier VARCHAR(255) NOT NULL,
+    numero_upload INT NOT NULL,
+    date_upload DATETIME NOT NULL
+    );
+
+CREATE TABLE IF NOT EXISTS cv_archives (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom_original VARCHAR(255) NOT NULL,
+    nom_fichier VARCHAR(255) NOT NULL,
+    numero_upload INT NOT NULL,
+    date_upload DATETIME NOT NULL
+    );
+
+CREATE TABLE IF NOT EXISTS cv_compteur (
+    id INT PRIMARY KEY,
+    valeur INT NOT NULL DEFAULT 0
+);

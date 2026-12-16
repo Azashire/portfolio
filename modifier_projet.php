@@ -12,6 +12,7 @@
 require_once "auth.php";
 require_once "db.php";
 require_once "vendor/autoload.php";
+require_once "upload_pdf.php";
 
 $purifierConfig = HTMLPurifier_Config::createDefault();
 $purifierConfig->set('HTML.AllowedElements', [
@@ -68,8 +69,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'suppr
         $stmt = $pdo->prepare('DELETE FROM projets WHERE id = :id');
         $stmt->execute([':id' => $id]);
 
-        if ($projet['image'] && file_exists(__DIR__ . 'modifier_projet.php/' . $projet['image'])) {
-            unlink(__DIR__ . 'modifier_projet.php/' . $projet['image']);
+        if ($projet['image'] && file_exists(__DIR__ . '/' . $projet['image'])) {
+            unlink(__DIR__ . '/' . $projet['image']);
+        }
+
+        if ($projet['pdf'] && file_exists(__DIR__ . '/' . $projet['pdf'])) {
+            unlink(__DIR__ . '/' . $projet['pdf']);
         }
 
         header('Location: projects.php');
@@ -88,6 +93,7 @@ $descLongue  = $projet['desc_longue'];
 $dateReal    = $projet['date_realisation'];
 $tagsChoisis = $tagsActuels;
 $imageActuelle = $projet['image'];
+$pdfActuel   = $projet['pdf'];
 $nbPersonnes = $projet['nb_personnes'] ?? '';
 $tempsReal   = $projet['temps_realisation'] ?? '';
 $projetPhare = (bool)($projet['projet_phare'] ?? 0);
@@ -127,8 +133,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') !== 'suppr
             } elseif ($fichier['size'] > 5 * 1024 * 1024) {
                 $erreurs[] = 'L\'image ne doit pas dépasser 5 Mo.';
             } else {
-                $extension   = strtolower(pathinfo($fichier['name'], PATHINFO_EXTENSION));
-                $nomFichier  = uniqid('projet_', true) . 'portfolio' . $extension;
+                $extension   = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'][$mimeReel];
+                $nomFichier  = uniqid('projet_', true) . '.' . $extension;
                 $dossierDest = __DIR__ . '/uploads/';
                 $cheminDest  = $dossierDest . $nomFichier;
 
@@ -164,6 +170,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') !== 'suppr
     }
     $tempsRealFinal = $tempsReal !== '' ? $tempsReal : null;
 
+    // PDF : enregistré seulement si tout le reste est valide
+    $supprimerPdf = isset($_POST['supprimer_pdf']);
+    $nouveauPdf   = empty($erreurs) ? enregistrerPdf($erreurs) : null;
+
     if (empty($erreurs)) {
         try {
             $pdo->beginTransaction();
@@ -175,12 +185,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') !== 'suppr
                 $imageFinal = $imageActuelle;
             }
 
+            $pdfFinal = $nouveauPdf ?? ($supprimerPdf ? null : $pdfActuel);
+
             $stmtUpdate = $pdo->prepare(
                 'UPDATE projets
                  SET titre = :titre,
                      desc_courte = :desc_courte,
                      desc_longue = :desc_longue,
                      image = :image,
+                     pdf = :pdf,
                      date_realisation = :date_realisation,
                      nb_personnes = :nb_personnes,
                      temps_realisation = :temps_realisation,
@@ -192,6 +205,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') !== 'suppr
                 ':desc_courte'       => $descCourte,
                 ':desc_longue'       => $descLongue,
                 ':image'             => $imageFinal,
+                ':pdf'               => $pdfFinal,
                 ':date_realisation'  => $dateReal,
                 ':nb_personnes'      => $nbPersonnesInt,
                 ':temps_realisation' => $tempsRealFinal,
@@ -214,8 +228,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') !== 'suppr
             $pdo->commit();
 
             $ancienneImageSupprimee = ($nouvelleImage && $imageActuelle) || ($supprimerImage && $imageActuelle);
-            if ($ancienneImageSupprimee && file_exists(__DIR__ . 'modifier_projet.php/' . $imageActuelle)) {
-                unlink(__DIR__ . 'modifier_projet.php/' . $imageActuelle);
+            if ($ancienneImageSupprimee && file_exists(__DIR__ . '/' . $imageActuelle)) {
+                unlink(__DIR__ . '/' . $imageActuelle);
+            }
+
+            if ($pdfActuel && $pdfFinal !== $pdfActuel && file_exists(__DIR__ . '/' . $pdfActuel)) {
+                unlink(__DIR__ . '/' . $pdfActuel);
             }
 
             header('Location: projects.php');
@@ -223,8 +241,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') !== 'suppr
 
         } catch (PDOException $e) {
             $pdo->rollBack();
-            if ($nouvelleImage && file_exists(__DIR__ . 'modifier_projet.php/' . $nouvelleImage)) {
-                unlink(__DIR__ . 'modifier_projet.php/' . $nouvelleImage);
+            if ($nouvelleImage && file_exists(__DIR__ . '/' . $nouvelleImage)) {
+                unlink(__DIR__ . '/' . $nouvelleImage);
+            }
+            if ($nouveauPdf && file_exists(__DIR__ . '/' . $nouveauPdf)) {
+                unlink(__DIR__ . '/' . $nouveauPdf);
             }
             $erreurs[] = 'Erreur lors de la mise à jour : ' . $e->getMessage();
         }
@@ -246,7 +267,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') !== 'suppr
             </ul>
         <?php endif; ?>
 
-        <form method="POST" action="modifier_projet.php?id=<?= $id ?>" enctype="multipart/form-data">
+        <form method="POST" action="modifier_projet?id=<?= $id ?>" enctype="multipart/form-data">
 
             <div class="champFormulaire">
                 <label for="titre">Titre</label>
@@ -278,6 +299,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') !== 'suppr
 
                 <input type="file" id="image" name="image" accept="image/*" class="inputFichier">
                 <span class="hint">Laisser vide pour conserver l'image actuelle. Uploader une nouvelle image remplace l'ancienne.</span>
+            </div>
+
+            <div class="champFormulaire">
+                <label for="pdf">PDF <span class="hint">(affiché dans la modale, 20 Mo max)</span></label>
+
+                <?php if ($pdfActuel): ?>
+                    <a href="<?= htmlspecialchars($pdfActuel) ?>" target="_blank">Voir le PDF actuel</a>
+                    <label class="checkboxLabel">
+                        <input type="checkbox" name="supprimer_pdf" value="1">
+                        Supprimer le PDF actuel
+                    </label>
+                <?php endif; ?>
+
+                <input type="file" id="pdf" name="pdf" accept="application/pdf" class="inputFichier">
+                <span class="hint">Laisser vide pour conserver le PDF actuel. Uploader un nouveau PDF remplace l'ancien.</span>
             </div>
 
             <div class="champFormulaire">
@@ -341,7 +377,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') !== 'suppr
 
         </form>
 
-        <form method="POST" action="modifier_projet.php?id=<?= $id ?>"
+        <form method="POST" action="modifier_projet?id=<?= $id ?>"
               class="formSupprimer"
               onsubmit="return confirm('Supprimer définitivement ce projet ? Cette action est irréversible.')">
             <input type="hidden" name="action" value="supprimer">

@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalDate       = document.getElementById('modalDate');
     const modalNbPers     = document.getElementById('modalNbPersonnes');
     const modalTemps      = document.getElementById('modalTemps');
+    const modalPdf        = document.getElementById('modalPdf');
 
     projets.forEach(function (projet) {
         projet.addEventListener('click', function () {
@@ -128,12 +129,48 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
             }
 
+            modalPdf.replaceChildren();
+            if (projet.dataset.pdf) {
+                const lien = document.createElement('a');
+                lien.href = projet.dataset.pdf;
+                lien.target = '_blank';
+                lien.className = 'redirect';
+                lien.textContent = 'Ouvrir le PDF';
+
+                const iframe = document.createElement('iframe');
+                iframe.src = projet.dataset.pdf;
+                iframe.title = 'PDF : ' + titre;
+
+                modalPdf.append(lien, iframe);
+            }
+
+            /* PDF : créé à l'ouverture, retiré à la fermeture de la modale */
+            modalPdf.replaceChildren();
+            if (projet.dataset.pdf) {
+                const lienPdf = document.createElement('a');
+                lienPdf.classList.add('redirect');
+                lienPdf.href = projet.dataset.pdf;
+                lienPdf.target = '_blank';
+                lienPdf.textContent = 'Ouvrir le PDF';
+
+                const apercuPdf = document.createElement('iframe');
+                apercuPdf.src = projet.dataset.pdf + '#navpanes=0&view=FitH';  /* sans volet latéral, pleine largeur */
+                apercuPdf.title = 'PDF : ' + titre;
+
+                modalPdf.append(lienPdf, apercuPdf);
+            }
+
             modal.showModal();
         });
     });
 
     btnFermer.addEventListener('click', function () {
         modal.close();
+    });
+
+    /* Se déclenche aussi avec la touche Échap */
+    modal.addEventListener('close', function () {
+        modalPdf.replaceChildren();
     });
 
     modal.addEventListener('click', function (e) {

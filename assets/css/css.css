@@ -1,13 +1,13 @@
 @font-face {
 	font-family: 'Ubuntu';
-	src: url('../../Polices/ubuntu/Ubuntu-Regular.ttf') format('truetype'),
-	url('../../Polices/ubuntu/Ubuntu-Bold.ttf') format('truetype'),
-	url('../../Polices/ubuntu/Ubuntu-BoldItalic.ttf') format('truetype'),
-	url('../../Polices/ubuntu/Ubuntu-Italic.ttf') format('truetype'),
-	url('../../Polices/ubuntu/Ubuntu-Light.ttf') format('truetype'),
-	url('../../Polices/ubuntu/Ubuntu-LightItalic.ttf') format('truetype'),
-	url('../../Polices/ubuntu/Ubuntu-Medium.ttf') format('truetype'),
-	url('../../Polices/ubuntu/Ubuntu-MediumItalic.ttf') format('truetype');
+	src: url('../Polices/ubuntu/Ubuntu-Regular.ttf') format('truetype'),
+	url('../Polices/ubuntu/Ubuntu-Bold.ttf') format('truetype'),
+	url('../Polices/ubuntu/Ubuntu-BoldItalic.ttf') format('truetype'),
+	url('../Polices/ubuntu/Ubuntu-Italic.ttf') format('truetype'),
+	url('../Polices/ubuntu/Ubuntu-Light.ttf') format('truetype'),
+	url('../Polices/ubuntu/Ubuntu-LightItalic.ttf') format('truetype'),
+	url('../Polices/ubuntu/Ubuntu-Medium.ttf') format('truetype'),
+	url('../Polices/ubuntu/Ubuntu-MediumItalic.ttf') format('truetype');
 }
 
 html {
@@ -61,9 +61,44 @@ nav>ul{
 	justify-content: space-around;
 }
 
+nav li:hover{
+	text-decoration: underline;
+}
+
 nav a{
 	text-decoration: none;
 	color: inherit;
+}
+
+/*~~~~bouton burger (caché sur desktop)~~~~*/
+.burgerBtn{
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	background: none;
+	border: none;
+	padding: 10px 14px;
+	cursor: pointer;
+}
+
+.burgerBtn>span{
+	display: block;
+	width: 26px;
+	height: 3px;
+	background-color: white;
+	border-radius: 2px;
+	transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.burgerBtn.burgerBtnActif>span:nth-child(1){
+	transform: translateY(8px) rotate(45deg);
+}
+.burgerBtn.burgerBtnActif>span:nth-child(2){
+	opacity: 0;
+}
+.burgerBtn.burgerBtnActif>span:nth-child(3){
+	transform: translateY(-8px) rotate(-45deg);
 }
 
 
@@ -108,23 +143,42 @@ h1,h2,h3,h4,p{
 	width: fit-content;
 	min-width: 10vw;
 	border-radius: 20px;
-	margin: 10px 5px 0 5px;
+	margin: 11px 6px 1px 6px;
 	padding: 5px;
 	float: right;
+}
+.redirect:hover{
+	margin: 10px 5px 0 5px;
+	color: orange;
+	background: rgba(107, 107, 107, 0.7);
+	border: 1px orange solid;
 }
 .parcours{
 	display: flex;
 	flex-direction: row;
-	justify-content: space-around;
+	justify-content: flex-start;
 	margin: 5px;
 }
 .parcours>a>img{
+	justify-content: center;
+	align-items: center;
+	width: 25vw;
+	height: 13vw;
+	padding: 5px;
+}
+.parcoursImgLogo{
 	background: gray;
-	border-radius: 40px;
+	border-radius: 20px;
+	min-width: fit-content;
+	width: 25vw;
+	min-height: fit-content;
+	height: 13vw;
 }
 .parcoursTxt{
 	display: flex;
 	flex-direction: column;
+	margin: 0 0 0 10px;
+	justify-content: center;
 }
 .parcoursTxt>a{
 	text-decoration: none;
@@ -158,9 +212,11 @@ aside>hr{
 
 /*~~~~searchBar~~~~*/
 aside>.searchBar{
+	padding: 2px 5px 2px 5px;
 	width: 12vw;
 	margin: 10px;
 	border-radius: 8px;
+	color: white;
 	background-color: rgba(255, 255, 255, 0.3);
 }
 
@@ -179,7 +235,9 @@ aside>.filters>.filter{
 	color: rgba(255, 255, 255, 0.7);
 	text-align: center;
 	background-color: rgba(255, 255, 255, 0.3);
+	height: fit-content;
 	width: fit-content;
+	max-width: 26vw;
 	border-radius: 20px;
 	padding: 3px 10px 3px 10px;
 	cursor: pointer;
@@ -187,14 +245,14 @@ aside>.filters>.filter{
 }
 
 aside>.filters>.filter:hover{
-	background-color: rgba(255, 255, 255, 0.45);
-	color: white;
+	color: rgba(255, 255, 255, 0.66);
+	background-color: rgba(223, 189, 107, 0.38);
 }
 
 
 aside>.filters>.filter.filterActif{
-	background-color: rgba(255, 255, 255, 0.7);
-	color: #101010;
+	color: white;
+	background-color: rgba(223, 189, 107, 0.63);
 }
 
 
@@ -249,6 +307,7 @@ aside>.projects>hr{
 }
 
 .project>h3{
+	max-width: 27vw;
 	text-align: center;
 	margin: 5px 0 5px 0;
 }
@@ -262,14 +321,14 @@ aside>.projects>hr{
 }
 
 .project>.tags>.tag{
-	color: rgba(255, 255, 255, 0.7);
+	color: white;
 	text-align: center;
-	background-color: rgba(255, 255, 255, 0.5);
+	background-color: rgba(223, 189, 107, 0.63);
 	height: fit-content;
 	width: fit-content;
 	max-width: 26vw;
 	border-radius: 20px;
-	margin: 0 5px 0 5px;
+	margin: 2px 5px 2px 5px;
 	padding: 3px 10px 3px 10px;
 }
 
@@ -286,6 +345,17 @@ aside>.projects>hr{
 	object-fit: cover;
 	border-radius: 18px 18px 0 0;
 	display: block;
+}
+
+/*~~~~pdf sur la carte~~~~*/
+.modalPdf{ flex-shrink: 0; }
+.modalPdf>iframe{
+	width: 100%;
+	height: 60vh;
+	margin-top: 10px;
+	border: none;
+	border-radius: 10px;
+	background: white;
 }
 
 /*~~~~date sur la carte~~~~*/
@@ -355,6 +425,7 @@ aside>.projects>hr{
 	gap: 10px;
 	overflow-y: auto;
 	max-height: 80vh;
+	box-sizing: border-box;
 }
 
 /*~~~~en-tête de la modale~~~~*/
@@ -400,6 +471,18 @@ aside>.projects>hr{
 	align-items: center;
 }
 
+.projectModal>.modalContent>.modalTags>.tag{
+	color: white;
+	text-align: center;
+	background-color: rgba(223, 189, 107, 0.63);
+	height: fit-content;
+	width: fit-content;
+	max-width: 26vw;
+	border-radius: 20px;
+	margin: 2px 2px 2px 2px;
+	padding: 3px 10px 3px 10px;
+}
+
 /*~~~~description dans la modale~~~~*/
 .projectModal>.modalContent>.modalDesc{
 	line-height: 25px;
@@ -411,6 +494,27 @@ aside>.projects>hr{
 	max-height: 300px;
 	object-fit: cover;
 	border-radius: 10px;
+}
+
+/*~~~~pdf dans la modale~~~~*/
+.projectModal>.modalContent>.modalPdf{
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+.projectModal>.modalContent>.modalPdf:empty{
+	display: none;
+}
+
+.modalPdf>iframe{
+	width: 100%;
+	height: 60vh;
+	border: none;
+	border-radius: 10px;
+	background: white;
 }
 
 /*~~~~date dans la modale~~~~*/
@@ -1088,4 +1192,243 @@ aside>.projects>hr{
 
 .checkboxPhare .hint{
 	color: rgba(255, 210, 80, 0.55);
+}
+
+/*//////////////cv.php & cv_admin.php//////////////*/
+.cvBody{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 10px;
+	gap: 15px;
+}
+
+.cvSection{
+	width: 66vw;
+	background-color: rgba(255, 255, 255, 0.2);
+	padding: 15px 20px;
+	border-radius: 20px;
+	border: solid 1px gray;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.cvSection>h3{
+	font-size: 26px;
+	text-decoration: underline;
+}
+
+.cvApercu{
+	width: 100%;
+	height: 75vh;
+	border-radius: 12px;
+	overflow: hidden;
+	border: 1px rgba(255, 255, 255, 0.2) solid;
+}
+
+.cvApercu>iframe{
+	width: 100%;
+	height: 100%;
+	border: none;
+	background: white;
+}
+
+.cvArchivesListe{
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.btnArchiveCv{
+	color: rgba(255, 255, 255, 0.7);
+	text-decoration: none;
+	text-align: center;
+	background-color: rgba(255, 255, 255, 0.3);
+	border-radius: 20px;
+	padding: 6px 16px;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btnArchiveCv:hover{
+	background-color: rgba(255, 255, 255, 0.5);
+	color: white;
+}
+
+
+/*////////////////////////////////////////////////////////////////
+////////////////////////  RESPONSIVE (mobile)  ////////////////////
+////////////////////////////////////////////////////////////////*/
+
+@media (max-width: 900px){
+
+	html, body{
+		overflow-x: hidden;
+	}
+
+	/*--------------header--------------*/
+	header{
+		flex-wrap: wrap;
+		border-radius: 15px 15px 0 0;
+	}
+	header img{
+		width: 70px;
+		height: 70px;
+	}
+	header p{
+		font-size: 4.2vw;
+		padding: 5px 10px;
+	}
+
+	/*--------------nav / burger--------------*/
+	nav{
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		padding: 4px 6px;
+	}
+	.burgerBtn{
+		display: flex;
+	}
+	nav>ul{
+		display: none;
+		flex-direction: column;
+		width: 100%;
+		gap: 0;
+		text-align: center;
+		background-color: #282828;
+		border-radius: 0 0 15px 15px;
+	}
+	nav>ul.navLinksOuvert{
+		display: flex;
+		padding: 0;
+	}
+	nav>ul>li{
+		width: 100%;
+		padding: 10px 0;
+		border-top: 1px rgba(255, 255, 255, 0.1) solid;
+	}
+	nav>ul>li>a{
+		display: block;
+		width: 90vw;
+	}
+	nav>ul>li.navSeparateur{
+		padding: 4px 0;
+		color: rgba(255, 255, 255, 0.3);
+	}
+
+	/*//////////////index.php//////////////*/
+	.homeBody>section{
+		width: 85vw;
+	}
+	.parcours{
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+	.parcours>a>img,
+	.parcoursImgLogo{
+		width: 55vw;
+		height: 30vw;
+	}
+	.parcoursTxt{
+		margin: 10px 0 0 0;
+		align-items: center;
+	}
+
+	/*//////////////projects.php//////////////*/
+	.projectsBody{
+		flex-direction: column;
+	}
+	aside{
+		width: 92vw;
+		box-sizing: border-box;
+		margin: 8px auto 0 auto;
+	}
+	aside>hr{
+		width: 100%;
+		box-sizing: border-box;
+	}
+	aside>.searchBar{
+		width: 90%;
+		box-sizing: border-box;
+		margin: 5px 5% 0 5%;
+	}
+	.myProjects{
+		width: 92vw;
+		margin: 8px auto;
+	}
+	.myProjects>.projects{
+		justify-content: center;
+	}
+	.project,
+	.sectionProjetsPhares .project{
+		width: 100%;
+		max-width: 100%;
+	}
+	.project>.tags,
+	.project>.projectDesc{
+		max-width: 100%;
+	}
+	.project>.projectImage{
+		max-width: 100%;
+	}
+	.modalPdf>iframe{
+		display: none;
+	}
+
+	/*--------------modale projet--------------*/
+	.projectModal{
+		width: 92vw;
+		top: 75%;
+	}
+	/* les navigateurs mobiles affichent mal les PDF intégrés : on garde le lien */
+	.modalPdf>iframe{
+		display: none;
+	}
+
+	/*//////////////formulaires (ajouter/modifier/login/cv_admin)//////////////*/
+	.ajouterFormSection,
+	.loginFormSection,
+	.cvSection{
+		width: 92vw;
+		box-sizing: border-box;
+	}
+
+	/*//////////////cv.php & cv_admin.php//////////////*/
+	.cvApercu{
+		height: 55vh;
+	}
+
+	/*//////////////contact.php//////////////*/
+	.contactBody{
+		flex-direction: column;
+		font-size: 7vw;
+		text-align: center;
+		padding: 20px;
+		gap: 10px;
+	}
+
+	/*//////////////gerer_tags.php//////////////*/
+	.ligneTag{
+		flex-wrap: wrap;
+	}
+}
+
+@media (max-width: 480px){
+
+	header p{
+		font-size: 4.8vw;
+	}
+	.parcours>a>img,
+	.parcoursImgLogo{
+		width: 70vw;
+		height: 38vw;
+	}
+	.redirect{
+		float: none;
+		display: block;
+		width: fit-content;
+		margin: 10px auto 0 auto;
+	}
 }
