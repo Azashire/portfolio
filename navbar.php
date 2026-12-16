@@ -4,6 +4,10 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 ?>
 <nav>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="Changer de mode" title="Changer de mode">
+        <i class="bi bi-sun-fill"></i>
+        <i class="bi bi-moon-fill"></i>
+    </button>
     <button class="burgerBtn" id="burgerBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
         <span></span>
         <span></span>
@@ -24,3 +28,4 @@ if (session_status() === PHP_SESSION_NONE) {
     </ul>
 </nav>
 <script src="assets/js/navbar.js"></script>
+<script src="assets/js/theme.js"></script>

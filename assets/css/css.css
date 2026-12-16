@@ -10,10 +10,141 @@
 	url('../Polices/ubuntu/Ubuntu-MediumItalic.ttf') format('truetype');
 }
 
+/*//////////////thèmes//////////////*/
+/* mode sombre (par défaut) */
+:root{
+	/* Fonds */
+	--fond: #101010;
+	--surface: #282828;
+	--surface-active: #333333;
+	--carte: rgba(255, 255, 255, 0.2);
+	--carte-survol: rgba(255, 255, 255, 0.3);
+	--code-fond: rgba(0, 0, 0, 0.35);
+	--logo-fond: gray;
+
+	/* Textes */
+	--texte: white;
+	--texte-doux: rgba(255, 255, 255, 0.7);
+	--texte-discret: rgba(255, 255, 255, 0.5);
+	--texte-efface: rgba(255, 255, 255, 0.4);
+	--accent: orange;
+	--lien: rgba(180, 210, 255, 1);
+
+	/* Bordures (encre : couleur RVB utilisée avec une transparence) */
+	--encre: 255, 255, 255;
+	--bordure-carte: gray;
+	--focus: rgba(223, 189, 107, 1);
+
+	/* Tags et pastilles */
+	--tag-fond: rgba(223, 189, 107, 0.63);
+	--tag-survol: rgba(223, 189, 107, 0.38);
+	--tag-texte: white;
+	--pastille: rgba(255, 255, 255, 0.3);
+	--pastille-survol: rgba(255, 255, 255, 0.45);
+	--pastille-active: rgba(255, 255, 255, 0.5);
+
+	/* Boutons */
+	--bouton: rgba(255, 255, 255, 0.5);
+	--bouton-texte: rgba(255, 255, 255, 0.7);
+	--bouton-survol: rgba(107, 107, 107, 0.7);
+	--bouton-principal: rgba(255, 255, 255, 0.7);
+	--bouton-principal-texte: #101010;
+	--bouton-principal-survol: white;
+	--bouton-secondaire: rgba(255, 255, 255, 0.2);
+	--bouton-secondaire-survol: rgba(255, 255, 255, 0.35);
+	--bouton-image: rgba(255, 255, 255, 0.2);
+	--bouton-image-survol: rgba(255, 255, 255, 0.45);
+
+	/* Formulaires */
+	--champ: rgba(255, 255, 255, 0.15);
+	--champ-actif: rgba(255, 255, 255, 0.22);
+	--champ-leger: rgba(255, 255, 255, 0.08);
+	--champ-tag: rgba(255, 255, 255, 0.1);
+	--case: white;
+
+	/* Messages */
+	--erreur-texte: rgba(255, 180, 180, 1);
+	--danger-texte: rgba(255, 150, 150, 1);
+	--danger-tag-texte: rgba(255, 130, 130, 1);
+	--succes-texte: rgba(150, 230, 170, 1);
+	--phare-texte: rgba(255, 220, 120, 1);
+	--phare-discret: rgba(255, 210, 80, 0.55);
+
+	/* Icônes de la barre de recherche */
+	--icone-loupe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23dfbd6b'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/%3E%3C/svg%3E");
+	--icone-croix: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3E%3Cpath d='M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E");
+}
+
+/* mode clair */
+:root[data-theme="light"]{
+	/* Fonds */
+	--fond: #f3f1ec;
+	--surface: #ffffff;
+	--surface-active: #ffffff;
+	--carte: #ffffff;
+	--carte-survol: #fbf5e6;
+	--code-fond: rgba(0, 0, 0, 0.07);
+	--logo-fond: #ece8de;
+
+	/* Textes */
+	--texte: #222222;
+	--texte-doux: rgba(0, 0, 0, 0.72);
+	--texte-discret: rgba(0, 0, 0, 0.62);
+	--texte-efface: rgba(0, 0, 0, 0.58);
+	--accent: #a35a00;
+	--lien: #1a5fb4;
+
+	/* Bordures (encre : couleur RVB utilisée avec une transparence) */
+	--encre: 0, 0, 0;
+	--bordure-carte: rgba(0, 0, 0, 0.18);
+	--focus: #a67c1e;
+
+	/* Tags et pastilles */
+	--tag-fond: rgba(223, 189, 107, 0.5);
+	--tag-survol: rgba(223, 189, 107, 0.38);
+	--tag-texte: #453408;
+	--pastille: rgba(0, 0, 0, 0.08);
+	--pastille-survol: rgba(0, 0, 0, 0.15);
+	--pastille-active: rgba(0, 0, 0, 0.18);
+
+	/* Boutons */
+	--bouton: #e9e3d3;
+	--bouton-texte: #333333;
+	--bouton-survol: #ffffff;
+	--bouton-principal: #333333;
+	--bouton-principal-texte: #ffffff;
+	--bouton-principal-survol: #000000;
+	--bouton-secondaire: rgba(0, 0, 0, 0.1);
+	--bouton-secondaire-survol: rgba(0, 0, 0, 0.18);
+	--bouton-image: rgba(0, 0, 0, 0.55);
+	--bouton-image-survol: rgba(0, 0, 0, 0.75);
+
+	/* Formulaires */
+	--champ: #faf8f4;
+	--champ-actif: #ffffff;
+	--champ-leger: rgba(0, 0, 0, 0.04);
+	--champ-tag: #ffffff;
+	--case: #8a6a1c;
+
+	/* Messages */
+	--erreur-texte: #a11b1b;
+	--danger-texte: #b02020;
+	--danger-tag-texte: #b02020;
+	--succes-texte: #1d6b38;
+	--phare-texte: #6f4e00;
+	--phare-discret: rgba(111, 78, 0, 0.85);
+
+	/* Icônes de la barre de recherche */
+	--icone-loupe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%238a6a1c'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/%3E%3C/svg%3E");
+	--icone-croix: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E");
+}
+
+
+
 html {
 	font-family: 'Ubuntu', sans-serif;
-	background-color: #101010;
-	color: white;
+	background-color: var(--fond);
+	color: var(--texte);
 	margin: 0;
 	text-align: justify;
 	padding: 0;
@@ -23,7 +154,7 @@ html {
 
 /*--------------header--------------*/
 header{
-	background-color: #282828;
+	background-color: var(--surface);
 	display: flex;
 	flex-wrap: nowrap;
 	justify-content: center;
@@ -48,8 +179,8 @@ header img{
 nav{
 	display: flex;
 	justify-content: space-around;
-	background-color: #282828;
-	border-top: 1px rgba(255, 255, 255, 0.2) solid;
+	background-color: var(--surface);
+	border-top: 1px rgba(var(--encre), 0.2) solid;
 	border-radius: 0 0 20px 20px;
 }
 
@@ -70,6 +201,41 @@ nav a{
 	color: inherit;
 }
 
+/*~~~~bouton mode clair / sombre~~~~*/
+nav{
+	position: relative;
+}
+
+.themeBtn{
+	position: absolute;
+	right: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	background: none;
+	border: none;
+	border-radius: 50%;
+	width: 36px;
+	height: 36px;
+	color: var(--texte);
+	font-size: 1.15em;
+	cursor: pointer;
+	transition: background-color 0.15s ease;
+}
+
+.themeBtn:hover{
+	background-color: var(--pastille);
+}
+
+/* l'icône montre le mode vers lequel on bascule */
+.themeBtn>.bi-moon-fill,
+:root[data-theme="light"] .themeBtn>.bi-sun-fill{
+	display: none;
+}
+
+:root[data-theme="light"] .themeBtn>.bi-moon-fill{
+	display: inline;
+}
+
 /*~~~~bouton burger (caché sur desktop)~~~~*/
 .burgerBtn{
 	display: none;
@@ -86,7 +252,7 @@ nav a{
 	display: block;
 	width: 26px;
 	height: 3px;
-	background-color: white;
+	background-color: var(--texte);
 	border-radius: 2px;
 	transition: transform 0.2s ease, opacity 0.2s ease;
 }
@@ -121,10 +287,10 @@ h1,h2,h3,h4,p{
 	width: 66vw;
 	align-self: center;
 	margin-top: 10px;
-	background-color: rgba(255, 255, 255, 0.2);
+	background-color: var(--carte);
 	padding: 10px;
 	border-radius: 20px;
-	border: solid 1px gray;
+	border: solid 1px var(--bordure-carte);
 }
 .homeBody>section>p{
 	line-height: 25px;
@@ -136,9 +302,9 @@ h1,h2,h3,h4,p{
 	text-decoration: underline;
 }
 .redirect{
-	color: rgba(255, 255, 255, 0.7);
+	color: var(--bouton-texte);
 	text-align: center;
-	background-color: rgba(255, 255, 255, 0.5);
+	background-color: var(--bouton);
 	height: fit-content;
 	width: fit-content;
 	min-width: 10vw;
@@ -149,9 +315,9 @@ h1,h2,h3,h4,p{
 }
 .redirect:hover{
 	margin: 10px 5px 0 5px;
-	color: orange;
-	background: rgba(107, 107, 107, 0.7);
-	border: 1px orange solid;
+	color: var(--accent);
+	background: var(--bouton-survol);
+	border: 1px var(--accent) solid;
 }
 .parcours{
 	display: flex;
@@ -167,7 +333,7 @@ h1,h2,h3,h4,p{
 	padding: 5px;
 }
 .parcoursImgLogo{
-	background: gray;
+	background: var(--logo-fond);
 	border-radius: 20px;
 	min-width: fit-content;
 	width: 25vw;
@@ -182,11 +348,11 @@ h1,h2,h3,h4,p{
 }
 .parcoursTxt>a{
 	text-decoration: none;
-	color: orange;
+	color: var(--accent);
 }
 .parcoursTxt>a:hover{
 	text-decoration: underline;
-	color: orange;
+	color: var(--accent);
 }
 /*//////////////projects.php//////////////*/
 .projectsBody{
@@ -197,7 +363,7 @@ h1,h2,h3,h4,p{
 
 /*--------------aside--------------*/
 aside{
-	border: rgba(255, 255, 255, 0.2) 1px solid;
+	border: rgba(var(--encre), 0.2) 1px solid;
 	border-radius: 10px;
 	width: 15vw;
 	margin: 8px 0 0 8px;
@@ -205,7 +371,7 @@ aside{
 }
 
 aside>hr{
-	border: rgba(255, 255, 255, 0.3) 1px solid;
+	border: rgba(var(--encre), 0.3) 1px solid;
 	border-radius: 1px;
 	width: 13vw;
 }
@@ -220,33 +386,33 @@ aside>.searchBar{
 	width: calc(100% - 16px);
 	margin: 10px 8px;
 	padding: 9px 10px 9px 36px;
-	color: white;
+	color: var(--texte);
 	font-family: 'Ubuntu', sans-serif;
 	font-size: 0.95em;
-	background-color: #282828;
+	background-color: var(--surface);
 	/* icône loupe */
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23dfbd6b'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/%3E%3C/svg%3E");
+	background-image: var(--icone-loupe);
 	background-repeat: no-repeat;
 	background-position: 13px center;
 	background-size: 14px;
-	border: 1px rgba(255, 255, 255, 0.2) solid;
+	border: 1px rgba(var(--encre), 0.2) solid;
 	border-radius: 20px;
 	outline: none;
 	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 aside>.searchBar::placeholder{
-	color: rgba(255, 255, 255, 0.6);
+	color: rgba(var(--encre), 0.6);
 	opacity: 1;
 }
 
 aside>.searchBar:hover{
-	border-color: rgba(255, 255, 255, 0.4);
+	border-color: rgba(var(--encre), 0.4);
 }
 
 aside>.searchBar:focus{
-	background-color: #333333;
-	border-color: rgba(223, 189, 107, 1);
+	background-color: var(--surface-active);
+	border-color: var(--focus);
 	box-shadow: 0 0 0 3px rgba(223, 189, 107, 0.25);
 }
 
@@ -256,7 +422,7 @@ aside>.searchBar::-webkit-search-cancel-button{
 	width: 18px;
 	height: 18px;
 	cursor: pointer;
-	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3E%3Cpath d='M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E") center / contain no-repeat;
+	background: var(--icone-croix) center / contain no-repeat;
 	opacity: 0.6;
 }
 
@@ -276,9 +442,9 @@ aside>.filters{
 
 
 aside>.filters>.filter{
-	color: rgba(255, 255, 255, 0.7);
+	color: var(--texte-doux);
 	text-align: center;
-	background-color: rgba(255, 255, 255, 0.3);
+	background-color: var(--pastille);
 	height: fit-content;
 	width: fit-content;
 	max-width: 26vw;
@@ -289,14 +455,14 @@ aside>.filters>.filter{
 }
 
 aside>.filters>.filter:hover{
-	color: rgba(255, 255, 255, 0.66);
-	background-color: rgba(223, 189, 107, 0.38);
+	color: rgba(var(--encre), 0.66);
+	background-color: var(--tag-survol);
 }
 
 
 aside>.filters>.filter.filterActif{
-	color: white;
-	background-color: rgba(223, 189, 107, 0.63);
+	color: var(--tag-texte);
+	background-color: var(--tag-fond);
 }
 
 
@@ -305,7 +471,7 @@ aside>.projects{
 	text-align: center;
 }
 aside>.projects>hr{
-	border: rgba(255, 255, 255, 0.2) 0.1px solid;
+	border: rgba(var(--encre), 0.2) 0.1px solid;
 	width: 7vw;
 }
 
@@ -333,9 +499,9 @@ aside>.projects>hr{
 }
 
 .project{
-	background-color: rgba(255, 255, 255, 0.2);
+	background-color: var(--carte);
 	border-radius: 20px;
-	border: solid 1px gray;
+	border: solid 1px var(--bordure-carte);
 	padding: 2px;
 	margin: 5px 0 5px 5px;
 	box-sizing: border-box;
@@ -347,7 +513,7 @@ aside>.projects>hr{
 }
 
 .project:hover{
-	background-color: rgba(255, 255, 255, 0.3);
+	background-color: var(--carte-survol);
 }
 
 .project>h3{
@@ -364,9 +530,9 @@ aside>.projects>hr{
 }
 
 .project>.tags>.tag{
-	color: white;
+	color: var(--tag-texte);
 	text-align: center;
-	background-color: rgba(223, 189, 107, 0.63);
+	background-color: var(--tag-fond);
 	height: fit-content;
 	width: fit-content;
 	max-width: 26vw;
@@ -405,7 +571,7 @@ aside>.projects>hr{
 .project>.projectDate{
 	text-align: right;
 	font-size: 0.8em;
-	color: rgba(255, 255, 255, 0.5);
+	color: var(--texte-discret);
 	padding: 0 8px 6px 0;
 }
 
@@ -417,7 +583,7 @@ aside>.projects>hr{
 	gap: 10px;
 	padding: 6px 8px;
 	font-size: 0.8em;
-	color: rgba(255, 255, 255, 0.5);
+	color: var(--texte-discret);
 }
 
 .project>.projectMeta>span{
@@ -430,7 +596,7 @@ aside>.projects>hr{
 .aucunResultat{
 	display: none;
 	text-align: center;
-	color: rgba(255, 255, 255, 0.5);
+	color: var(--texte-discret);
 	padding: 20px;
 	width: 100%;
 }
@@ -446,9 +612,9 @@ aside>.projects>hr{
 	transform: translate(-50%, -50%);
 	width: 55vw;
 	max-height: 80vh;
-	background-color: #282828;
-	color: white;
-	border: 1px rgba(255, 255, 255, 0.2) solid;
+	background-color: var(--surface);
+	color: var(--texte);
+	border: 1px rgba(var(--encre), 0.2) solid;
 	border-radius: 20px;
 	padding: 0;
 	outline: none;
@@ -479,7 +645,7 @@ aside>.projects>hr{
 	align-items: center;
 	background-color: transparent;
 	border-radius: 0;
-	border-bottom: 1px rgba(255, 255, 255, 0.2) solid;
+	border-bottom: 1px rgba(var(--encre), 0.2) solid;
 	padding-bottom: 10px;
 }
 
@@ -491,7 +657,7 @@ aside>.projects>hr{
 .projectModal>.modalContent>.modalHeader>.modalClose{
 	background: none;
 	border: none;
-	color: rgba(255, 255, 255, 0.6);
+	color: rgba(var(--encre), 0.6);
 	font-size: 1.2em;
 	cursor: pointer;
 	padding: 4px 8px;
@@ -500,8 +666,8 @@ aside>.projects>hr{
 }
 
 .projectModal>.modalContent>.modalHeader>.modalClose:hover{
-	background-color: rgba(255, 255, 255, 0.15);
-	color: white;
+	background-color: rgba(var(--encre), 0.15);
+	color: var(--texte);
 }
 
 /*~~~~tags dans la modale~~~~*/
@@ -515,9 +681,9 @@ aside>.projects>hr{
 }
 
 .projectModal>.modalContent>.modalTags>.tag{
-	color: white;
+	color: var(--tag-texte);
 	text-align: center;
-	background-color: rgba(223, 189, 107, 0.63);
+	background-color: var(--tag-fond);
 	height: fit-content;
 	width: fit-content;
 	max-width: 26vw;
@@ -563,7 +729,7 @@ aside>.projects>hr{
 /*~~~~date dans la modale~~~~*/
 .projectModal>.modalContent>.modalDate{
 	font-size: 0.85em;
-	color: rgba(255, 255, 255, 0.5);
+	color: var(--texte-discret);
 }
 
 /*~~~~meta dans la modale (date + personnes + temps)~~~~*/
@@ -573,7 +739,7 @@ aside>.projects>hr{
 	flex-wrap: wrap;
 	gap: 14px;
 	font-size: 0.85em;
-	color: rgba(255, 255, 255, 0.5);
+	color: var(--texte-discret);
 }
 
 .projectModal>.modalContent>.modalMeta>span{
@@ -599,7 +765,7 @@ aside>.projects>hr{
 
 .ajouterFormSection{
 	width: 60vw;
-	background-color: rgba(255, 255, 255, 0.2);
+	background-color: var(--carte);
 	border-radius: 20px;
 	padding: 20px;
 	display: flex;
@@ -623,16 +789,16 @@ aside>.projects>hr{
 }
 
 .champFormulaire>.hint{
-	color: rgba(255, 255, 255, 0.5);
+	color: var(--texte-discret);
 	font-size: 0.85em;
 }
 
 .champFormulaire>input,
 .champFormulaire>textarea{
-	background-color: rgba(255, 255, 255, 0.15);
-	border: 1px rgba(255, 255, 255, 0.25) solid;
+	background-color: var(--champ);
+	border: 1px rgba(var(--encre), 0.25) solid;
 	border-radius: 10px;
-	color: white;
+	color: var(--texte);
 	font-family: 'Ubuntu', sans-serif;
 	font-size: 1em;
 	padding: 8px 12px;
@@ -642,8 +808,8 @@ aside>.projects>hr{
 .champFormulaire>input:focus,
 .champFormulaire>textarea:focus{
 	outline: none;
-	border-color: rgba(255, 255, 255, 0.6);
-	background-color: rgba(255, 255, 255, 0.22);
+	border-color: rgba(var(--encre), 0.6);
+	background-color: var(--champ-actif);
 }
 
 .champFormulaire>textarea{
@@ -652,19 +818,19 @@ aside>.projects>hr{
 
 /*~~~~champ fichier~~~~*/
 .inputFichier{
-	background-color: rgba(255, 255, 255, 0.08);
-	border: 1px dashed rgba(255, 255, 255, 0.35) !important;
+	background-color: var(--champ-leger);
+	border: 1px dashed rgba(var(--encre), 0.35) !important;
 	border-radius: 10px;
-	color: rgba(255, 255, 255, 0.7);
+	color: var(--texte-doux);
 	padding: 10px !important;
 	cursor: pointer;
 }
 
 .inputFichier::-webkit-file-upload-button{
-	background-color: rgba(255, 255, 255, 0.2);
+	background-color: var(--bouton-secondaire);
 	border: none;
 	border-radius: 8px;
-	color: white;
+	color: var(--texte);
 	font-family: 'Ubuntu', sans-serif;
 	padding: 4px 12px;
 	cursor: pointer;
@@ -684,27 +850,27 @@ aside>.projects>hr{
 	align-items: center;
 	gap: 6px;
 	cursor: pointer;
-	color: rgba(255, 255, 255, 0.7);
-	background-color: rgba(255, 255, 255, 0.3);
+	color: var(--texte-doux);
+	background-color: var(--pastille);
 	border-radius: 20px;
 	padding: 3px 12px 3px 8px;
 	transition: background-color 0.15s ease;
 }
 
 .checkboxLabel:hover{
-	background-color: rgba(255, 255, 255, 0.45);
+	background-color: var(--pastille-survol);
 }
 
 .checkboxLabel>input[type="checkbox"]{
-	accent-color: white;
+	accent-color: var(--case);
 	width: 15px;
 	height: 15px;
 }
 
 /*~~~~bouton soumettre~~~~*/
 .btnSubmit{
-	background-color: rgba(255, 255, 255, 0.7);
-	color: #101010;
+	background-color: var(--bouton-principal);
+	color: var(--bouton-principal-texte);
 	border: none;
 	border-radius: 20px;
 	padding: 8px 25px;
@@ -716,7 +882,7 @@ aside>.projects>hr{
 }
 
 .btnSubmit:hover{
-	background-color: white;
+	background-color: var(--bouton-principal-survol);
 }
 
 /*~~~~erreurs de validation~~~~*/
@@ -728,7 +894,7 @@ aside>.projects>hr{
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
-	color: rgba(255, 180, 180, 1);
+	color: var(--erreur-texte);
 }
 
 
@@ -744,7 +910,7 @@ aside>.projects>hr{
 /*--------------formulaire--------------*/
 .ajouterFormSection{
 	width: 60vw;
-	background-color: rgba(255, 255, 255, 0.2);
+	background-color: var(--carte);
 	border-radius: 20px;
 	padding: 20px;
 	display: flex;
@@ -769,16 +935,16 @@ aside>.projects>hr{
 }
 
 .champFormulaire>.hint{
-	color: rgba(255, 255, 255, 0.5);
+	color: var(--texte-discret);
 	font-size: 0.85em;
 }
 
 .champFormulaire>input,
 .champFormulaire>textarea{
-	background-color: rgba(255, 255, 255, 0.15);
-	border: 1px rgba(255, 255, 255, 0.25) solid;
+	background-color: var(--champ);
+	border: 1px rgba(var(--encre), 0.25) solid;
 	border-radius: 10px;
-	color: white;
+	color: var(--texte);
 	font-family: 'Ubuntu', sans-serif;
 	font-size: 1em;
 	padding: 8px 12px;
@@ -788,8 +954,8 @@ aside>.projects>hr{
 .champFormulaire>input:focus,
 .champFormulaire>textarea:focus{
 	outline: none;
-	border-color: rgba(255, 255, 255, 0.6);
-	background-color: rgba(255, 255, 255, 0.22);
+	border-color: rgba(var(--encre), 0.6);
+	background-color: var(--champ-actif);
 }
 
 .champFormulaire>textarea{
@@ -809,27 +975,27 @@ aside>.projects>hr{
 	align-items: center;
 	gap: 6px;
 	cursor: pointer;
-	color: rgba(255, 255, 255, 0.7);
-	background-color: rgba(255, 255, 255, 0.3);
+	color: var(--texte-doux);
+	background-color: var(--pastille);
 	border-radius: 20px;
 	padding: 3px 12px 3px 8px;
 	transition: background-color 0.15s ease;
 }
 
 .checkboxLabel:hover{
-	background-color: rgba(255, 255, 255, 0.45);
+	background-color: var(--pastille-survol);
 }
 
 .checkboxLabel>input[type="checkbox"]{
-	accent-color: white;
+	accent-color: var(--case);
 	width: 15px;
 	height: 15px;
 }
 
 /*~~~~bouton soumettre~~~~*/
 .btnSubmit{
-	background-color: rgba(255, 255, 255, 0.7);
-	color: #101010;
+	background-color: var(--bouton-principal);
+	color: var(--bouton-principal-texte);
 	border: none;
 	border-radius: 20px;
 	padding: 8px 25px;
@@ -841,7 +1007,7 @@ aside>.projects>hr{
 }
 
 .btnSubmit:hover{
-	background-color: white;
+	background-color: var(--bouton-principal-survol);
 }
 
 /*~~~~erreurs de validation~~~~*/
@@ -853,7 +1019,7 @@ aside>.projects>hr{
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
-	color: rgba(255, 180, 180, 1);
+	color: var(--erreur-texte);
 }
 
 
@@ -866,7 +1032,7 @@ aside>.projects>hr{
 
 .loginFormSection{
 	width: 35vw;
-	background-color: rgba(255, 255, 255, 0.2);
+	background-color: var(--carte);
 	border-radius: 20px;
 	padding: 20px;
 	display: flex;
@@ -884,7 +1050,7 @@ aside>.projects>hr{
 	border: 1px rgba(255, 80, 80, 0.4) solid;
 	border-radius: 10px;
 	padding: 8px 14px;
-	color: rgba(255, 180, 180, 1);
+	color: var(--erreur-texte);
 	text-align: center;
 }
 
@@ -903,7 +1069,7 @@ aside>.projects>hr{
 	position: absolute;
 	top: 8px;
 	right: 8px;
-	background-color: rgba(255, 255, 255, 0.2);
+	background-color: var(--bouton-image);
 	color: white;
 	text-decoration: none;
 	border-radius: 8px;
@@ -914,7 +1080,7 @@ aside>.projects>hr{
 }
 
 .btnModifier:hover{
-	background-color: rgba(255, 255, 255, 0.45);
+	background-color: var(--bouton-image-survol);
 }
 
 /*~~~~aperçu image actuelle~~~~*/
@@ -930,7 +1096,7 @@ aside>.projects>hr{
 	height: 100px;
 	object-fit: cover;
 	border-radius: 10px;
-	border: 1px rgba(255,255,255,0.2) solid;
+	border: 1px rgba(var(--encre), 0.2) solid;
 }
 
 /*~~~~actions du formulaire~~~~*/
@@ -952,7 +1118,7 @@ aside>.projects>hr{
 	background: none;
 	border: 1px rgba(255, 80, 80, 0.5) solid;
 	border-radius: 20px;
-	color: rgba(255, 150, 150, 1);
+	color: var(--danger-texte);
 	font-family: 'Ubuntu', sans-serif;
 	font-size: 0.9em;
 	padding: 6px 20px;
@@ -962,7 +1128,7 @@ aside>.projects>hr{
 
 .btnSupprimer:hover{
 	background-color: rgba(255, 80, 80, 0.2);
-	color: rgba(255, 180, 180, 1);
+	color: var(--erreur-texte);
 }
 
 
@@ -982,7 +1148,7 @@ aside>.projects>hr{
 }
 
 .separateur{
-	border: rgba(255, 255, 255, 0.15) 1px solid;
+	border: rgba(var(--encre), 0.15) 1px solid;
 	width: 100%;
 }
 
@@ -996,10 +1162,10 @@ aside>.projects>hr{
 
 .ligneFormTag>input{
 	flex: 1;
-	background-color: rgba(255, 255, 255, 0.15);
-	border: 1px rgba(255, 255, 255, 0.25) solid;
+	background-color: var(--champ);
+	border: 1px rgba(var(--encre), 0.25) solid;
 	border-radius: 10px;
-	color: white;
+	color: var(--texte);
 	font-family: 'Ubuntu', sans-serif;
 	font-size: 1em;
 	padding: 7px 12px;
@@ -1007,7 +1173,7 @@ aside>.projects>hr{
 
 .ligneFormTag>input:focus{
 	outline: none;
-	border-color: rgba(255, 255, 255, 0.6);
+	border-color: rgba(var(--encre), 0.6);
 }
 
 .ligneFormTag>.btnSubmit{
@@ -1028,7 +1194,7 @@ aside>.projects>hr{
 	flex-direction: row;
 	align-items: center;
 	gap: 10px;
-	background-color: rgba(255, 255, 255, 0.08);
+	background-color: var(--champ-leger);
 	border-radius: 12px;
 	padding: 6px 10px;
 }
@@ -1044,10 +1210,10 @@ aside>.projects>hr{
 
 .formRenommerTag>input[type="text"]{
 	flex: 1;
-	background-color: rgba(255, 255, 255, 0.1);
-	border: 1px rgba(255, 255, 255, 0.2) solid;
+	background-color: var(--champ-tag);
+	border: 1px rgba(var(--encre), 0.2) solid;
 	border-radius: 8px;
-	color: white;
+	color: var(--texte);
 	font-family: 'Ubuntu', sans-serif;
 	font-size: 0.95em;
 	padding: 5px 10px;
@@ -1055,14 +1221,14 @@ aside>.projects>hr{
 
 .formRenommerTag>input[type="text"]:focus{
 	outline: none;
-	border-color: rgba(255, 255, 255, 0.5);
+	border-color: rgba(var(--encre), 0.5);
 }
 
 .btnRenommer{
-	background-color: rgba(255, 255, 255, 0.2);
+	background-color: var(--bouton-secondaire);
 	border: none;
 	border-radius: 8px;
-	color: white;
+	color: var(--texte);
 	font-family: 'Ubuntu', sans-serif;
 	font-size: 0.85em;
 	padding: 5px 12px;
@@ -1072,13 +1238,13 @@ aside>.projects>hr{
 }
 
 .btnRenommer:hover{
-	background-color: rgba(255, 255, 255, 0.35);
+	background-color: var(--bouton-secondaire-survol);
 }
 
 /*~~~~compteur de projets~~~~*/
 .nbProjets{
 	font-size: 0.8em;
-	color: rgba(255, 255, 255, 0.4);
+	color: var(--texte-efface);
 	white-space: nowrap;
 }
 
@@ -1087,7 +1253,7 @@ aside>.projects>hr{
 	background: none;
 	border: 1px rgba(255, 80, 80, 0.4) solid;
 	border-radius: 8px;
-	color: rgba(255, 130, 130, 1);
+	color: var(--danger-tag-texte);
 	font-size: 0.85em;
 	padding: 4px 9px;
 	cursor: pointer;
@@ -1104,11 +1270,11 @@ aside>.projects>hr{
 	border: 1px rgba(80, 200, 120, 0.35) solid;
 	border-radius: 10px;
 	padding: 8px 14px;
-	color: rgba(150, 230, 170, 1);
+	color: var(--succes-texte);
 }
 
 .aucunTag{
-	color: rgba(255, 255, 255, 0.4);
+	color: var(--texte-efface);
 	font-style: italic;
 }
 
@@ -1129,13 +1295,13 @@ aside>.projects>hr{
 .modalDesc li        { margin-bottom: 4px; line-height: 1.5;
 }
 
-.modalDesc a         { color: rgba(180, 210, 255, 1);
+.modalDesc a         { color: var(--lien);
 }
 
-.modalDesc a:hover   { color: white;
+.modalDesc a:hover   { color: var(--texte);
 }
 .modalDesc code      {
-    background-color: rgba(0, 0, 0, 0.35);
+    background-color: var(--code-fond);
     border-radius: 4px;
     padding: 1px 6px;
     font-size: 0.9em;
@@ -1143,7 +1309,7 @@ aside>.projects>hr{
 }
 
 .modalDesc pre       {
-    background-color: rgba(0, 0, 0, 0.35);
+    background-color: var(--code-fond);
     border-radius: 8px;
     padding: 10px 14px;
     overflow-x: auto;
@@ -1155,16 +1321,16 @@ aside>.projects>hr{
 }
 
 .modalDesc blockquote{
-    border-left: 3px rgba(255, 255, 255, 0.3) solid;
+    border-left: 3px rgba(var(--encre), 0.3) solid;
     margin: 0 0 10px 0;
     padding: 4px 0 4px 14px;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--texte-doux);
     font-style: italic;
 }
 
 .modalDesc hr        {
     border: none;
-    border-top: 1px rgba(255, 255, 255, 0.15) solid;
+    border-top: 1px rgba(var(--encre), 0.15) solid;
     margin: 12px 0;
 }
 
@@ -1225,7 +1391,7 @@ aside>.projects>hr{
 	border: 1px rgba(255, 210, 80, 0.35) solid;
 	border-radius: 20px;
 	padding: 6px 14px 6px 10px;
-	color: rgba(255, 220, 120, 1);
+	color: var(--phare-texte);
 	width: fit-content;
 }
 
@@ -1234,7 +1400,7 @@ aside>.projects>hr{
 }
 
 .checkboxPhare .hint{
-	color: rgba(255, 210, 80, 0.55);
+	color: var(--phare-discret);
 }
 
 /*//////////////cv.php & cv_admin.php//////////////*/
@@ -1248,10 +1414,10 @@ aside>.projects>hr{
 
 .cvSection{
 	width: 66vw;
-	background-color: rgba(255, 255, 255, 0.2);
+	background-color: var(--carte);
 	padding: 15px 20px;
 	border-radius: 20px;
-	border: solid 1px gray;
+	border: solid 1px var(--bordure-carte);
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
@@ -1267,7 +1433,7 @@ aside>.projects>hr{
 	height: 75vh;
 	border-radius: 12px;
 	overflow: hidden;
-	border: 1px rgba(255, 255, 255, 0.2) solid;
+	border: 1px rgba(var(--encre), 0.2) solid;
 }
 
 .cvApercu>iframe{
@@ -1285,18 +1451,18 @@ aside>.projects>hr{
 }
 
 .btnArchiveCv{
-	color: rgba(255, 255, 255, 0.7);
+	color: var(--texte-doux);
 	text-decoration: none;
 	text-align: center;
-	background-color: rgba(255, 255, 255, 0.3);
+	background-color: var(--pastille);
 	border-radius: 20px;
 	padding: 6px 16px;
 	transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .btnArchiveCv:hover{
-	background-color: rgba(255, 255, 255, 0.5);
-	color: white;
+	background-color: var(--pastille-active);
+	color: var(--texte);
 }
 
 
@@ -1330,6 +1496,12 @@ aside>.projects>hr{
 		justify-content: flex-end;
 		padding: 4px 6px;
 	}
+	.themeBtn{
+		position: static;
+		transform: none;
+		align-self: center;
+		margin-right: auto;
+	}
 	.burgerBtn{
 		display: flex;
 	}
@@ -1339,7 +1511,7 @@ aside>.projects>hr{
 		width: 100%;
 		gap: 0;
 		text-align: center;
-		background-color: #282828;
+		background-color: var(--surface);
 		border-radius: 0 0 15px 15px;
 	}
 	nav>ul.navLinksOuvert{
@@ -1349,7 +1521,7 @@ aside>.projects>hr{
 	nav>ul>li{
 		width: 100%;
 		padding: 10px 0;
-		border-top: 1px rgba(255, 255, 255, 0.1) solid;
+		border-top: 1px rgba(var(--encre), 0.1) solid;
 	}
 	nav>ul>li>a{
 		display: block;
@@ -1357,7 +1529,7 @@ aside>.projects>hr{
 	}
 	nav>ul>li.navSeparateur{
 		padding: 4px 0;
-		color: rgba(255, 255, 255, 0.3);
+		color: rgba(var(--encre), 0.3);
 	}
 
 	/*//////////////index.php//////////////*/
