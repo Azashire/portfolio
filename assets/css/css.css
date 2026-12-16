@@ -338,9 +338,9 @@ aside>.projects>hr{
 	border: solid 1px gray;
 	padding: 2px;
 	margin: 5px 0 5px 5px;
-	width: 26vw;
-	max-width: 26vw;
-	min-width: fit-content;
+	box-sizing: border-box;
+	width: 27vw;
+	max-width: 27vw;
 	height: inherit;
 	cursor: pointer;
 	transition: background-color 0.2s ease;
