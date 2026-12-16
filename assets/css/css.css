@@ -87,10 +87,10 @@
 	--logo-fond: #ece8de;
 
 	/* Textes */
-	--texte: #222222;
-	--texte-doux: rgba(0, 0, 0, 0.72);
-	--texte-discret: rgba(0, 0, 0, 0.62);
-	--texte-efface: rgba(0, 0, 0, 0.58);
+	--texte: #303030;
+	--texte-doux: rgba(37, 37, 37, 0.72);
+	--texte-discret: rgba(41, 41, 41, 0.62);
+	--texte-efface: rgba(39, 39, 39, 0.58);
 	--accent: #a35a00;
 	--lien: #1a5fb4;
 
@@ -103,9 +103,9 @@
 	--tag-fond: rgba(223, 189, 107, 0.5);
 	--tag-survol: rgba(223, 189, 107, 0.38);
 	--tag-texte: #453408;
-	--pastille: rgba(0, 0, 0, 0.08);
-	--pastille-survol: rgba(0, 0, 0, 0.15);
-	--pastille-active: rgba(0, 0, 0, 0.18);
+	--pastille: rgba(27, 27, 27, 0.08);
+	--pastille-survol: rgba(41, 41, 41, 0.15);
+	--pastille-active: rgba(37, 37, 37, 0.18);
 
 	/* Boutons */
 	--bouton: #e9e3d3;
@@ -113,11 +113,11 @@
 	--bouton-survol: #ffffff;
 	--bouton-principal: #333333;
 	--bouton-principal-texte: #ffffff;
-	--bouton-principal-survol: #000000;
-	--bouton-secondaire: rgba(0, 0, 0, 0.1);
-	--bouton-secondaire-survol: rgba(0, 0, 0, 0.18);
-	--bouton-image: rgba(0, 0, 0, 0.55);
-	--bouton-image-survol: rgba(0, 0, 0, 0.75);
+	--bouton-principal-survol: #242424;
+	--bouton-secondaire: rgba(41, 41, 41, 0.1);
+	--bouton-secondaire-survol: rgba(34, 34, 34, 0.18);
+	--bouton-image: rgba(34, 34, 34, 0.55);
+	--bouton-image-survol: rgba(37, 37, 37, 0.75);
 
 	/* Formulaires */
 	--champ: #faf8f4;
