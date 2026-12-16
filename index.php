@@ -18,6 +18,7 @@ $sql = '
         p.desc_courte,
         p.desc_longue,
         p.image,
+        p.pdf,
         p.date_realisation,
         p.nb_personnes,
         p.temps_realisation,
@@ -71,6 +72,7 @@ $projetsPharesData = $pdo->query($sql)->fetchAll();
                     data-tags="<?= htmlspecialchars($tags) ?>"
                     data-desc="<?= htmlspecialchars($projet['desc_courte']) ?>"
                     data-image="<?= htmlspecialchars($projet['image'] ?? '') ?>"
+                    data-pdf="<?= htmlspecialchars($projet['pdf'] ?? '') ?>"
                     data-date="<?= htmlspecialchars($dateAffiche) ?>"
                     data-nb-personnes="<?= htmlspecialchars($projet['nb_personnes'] ?? '') ?>"
                     data-temps="<?= htmlspecialchars($projet['temps_realisation'] ?? '') ?>"
@@ -174,6 +176,7 @@ $projetsPharesData = $pdo->query($sql)->fetchAll();
         <section class="modalDesc">
             <p id="modalDescText"></p>
         </section>
+        <section class="modalPdf" id="modalPdf"></section>
     </article>
 </dialog>
 
