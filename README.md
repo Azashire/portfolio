@@ -6,9 +6,13 @@ Portfolio personnel développé en PHP/MySQL, hébergé sur [alwaysdata](https:/
 
 - Présentation personnelle et parcours
 - Page projets avec recherche et filtrage par tags
-- Modale détaillée par projet (description longue en HTML, image, date, équipe, durée)
+- Modale détaillée par projet (description longue en HTML, image, PDF, date, équipe, durée)
 - Projets phares mis en avant sur la page d'accueil
-- Interface d'administration (connexion requise) : ajouter, modifier, supprimer des projets et des tags
+- Page CV avec aperçu intégré et téléchargement
+- Affichage adapté aux mobiles (menu burger)
+- Interface d'administration (connexion requise) :
+  - ajouter, modifier, supprimer des projets (image et PDF optionnels) et des tags
+  - mettre en ligne un nouveau CV, les précédents étant archivés
 
 ## Stack technique
 
@@ -18,6 +22,7 @@ Portfolio personnel développé en PHP/MySQL, hébergé sur [alwaysdata](https:/
 - **HTMLPurifier** — nettoyage du HTML dans les descriptions longues
 - **Bootstrap Icons** — icônes
 - **CSS / JS vanilla** — pas de framework front
+- **Apache (mod_rewrite)** — URL sans `.php`
 
 ## Structure des fichiers
 
@@ -25,14 +30,15 @@ Portfolio personnel développé en PHP/MySQL, hébergé sur [alwaysdata](https:/
 portfolio/
 ├── index.php                   ← page d'accueil
 ├── db.php                      ← connexion BDD (à configurer, non commité)
-├── db.example.php              ← modèle de db.php
+├── db.exemple.php              ← modèle de db.php
 ├── auth.php                    ← garde de session pour les pages admin
+├── .htaccess                   ← URL sans .php
 ├── composer.json
 ├── vendor/                     ← dépendances (non commité)
 │
-│
 ├── projects.php                ← pages
 ├── cv.php
+├── telecharger_cv.php          ← téléchargement des CV
 ├── contact.php
 ├── login.php
 ├── logout.php
@@ -40,21 +46,26 @@ portfolio/
 ├── ajouter_projet.php          ← pages admin
 ├── modifier_projet.php
 ├── gerer_tags.php
+├── cv_admin.php
+├── upload_pdf.php              ← enregistrement des PDF de projets
 │
 ├── head.php                    ← includes
-├── header.php                  
+├── header.php
 ├── navbar.php
 ├── footer.php
 │
 ├── assets/
 │   ├── css/css.css
-│   ├── js/projects.js
-│   └── img/
+│   ├── js/
+│   │   ├── navbar.js           ← menu burger
+│   │   └── projects.js         ← recherche, filtres et modale
+│   ├── images/
+│   ├── Polices/
+│   └── cv/                     ← CV mis en ligne (non commité)
 │
-├── uploads/                    ← images des projets (non commité)
+├── uploads/                    ← images et PDF des projets (non commité)
 │
 └── setup.sql                   ← création des tables
-
 ```
 
 ## Installation en local
@@ -78,7 +89,7 @@ composer install
 
 **3. Configurer la base de données**
 
-Copie `db.example.php` en `db.php` et remplir les valeurs :
+Copier `db.exemple.php` en `db.php` et remplir les valeurs :
 ```php
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'portfolio');
@@ -90,7 +101,7 @@ define('DB_PASS', '');
 
 Dans PHPMyAdmin (`http://localhost/phpmyadmin`) :
 - Créer une base nommée `portfolio`
-- Onglet SQL → coller le contenu de `sql/setup.sql` → Exécuter
+- Onglet SQL → coller le contenu de `setup.sql` → Exécuter
 
 **5. Créer le compte admin**
 
@@ -100,24 +111,23 @@ Créer un fichier temporaire `gen_hash.php` à la racine :
 ```
 Ouvrir `http://localhost/portfolio/gen_hash.php`, copier le hash affiché, puis dans PHPMyAdmin exécuter :
 ```sql
-UPDATE admin SET mot_de_passe = 'LE_HASH_COPIE' WHERE identifiant = 'admin';
+INSERT INTO admin (identifiant, mot_de_passe) VALUES ('admin', 'LE_HASH_COPIE');
 ```
 Supprimer `gen_hash.php` ensuite.
 
-**6. Créer le dossier uploads**
-```bash
-mkdir uploads
-```
+**6. Lancer**
 
-**7. Lancer**
+Ouvrir `http://localhost/portfolio/`.
 
-Ouvre `http://localhost/portfolio/index.php`.
+Les dossiers `uploads/` et `assets/cv/` sont créés automatiquement au premier envoi de fichier.
+
+> Le projet doit se trouver dans `htdocs/portfolio`. Sinon, adapter la ligne `RewriteBase /portfolio/` du `.htaccess`.
 
 ## Déploiement sur alwaysdata
 
-**1.** Dans le panel alwaysdata → Bases de données → MySQL : crée une base et un utilisateur.
+**1.** Dans le panel alwaysdata → Bases de données → MySQL : créer une base et un utilisateur.
 
-**2.** Importer `sql/setup.sql` via phpMyAdmin alwaysdata.
+**2.** Importer `setup.sql` via phpMyAdmin alwaysdata.
 
 **3.** Dans `db.php`, remplacer les valeurs par celles d'alwaysdata :
 ```php
@@ -127,7 +137,21 @@ define('DB_USER', 'toncompte_user');
 define('DB_PASS', 'ton_mot_de_passe');
 ```
 
-**4.** Upload les fichiers dans `www/` via FTP (FileZilla ou WinSCP).
+**4.** Dans `.htaccess`, adapter `RewriteBase` au chemin du site : `RewriteBase /` s'il est à la racine du domaine.
+
+**5.** Envoyer les fichiers dans `www/` via FTP (FileZilla ou WinSCP), y compris `vendor/`. Ne pas envoyer `gen_hash.php`.
+
+**6.** Créer le compte admin avec la requête `INSERT` de l'étape 5 de l'installation en local.
+
+Les limites PHP `upload_max_filesize` et `post_max_size` doivent permettre l'envoi des fichiers : 5 Mo pour une image, 10 Mo pour un CV, 20 Mo pour un PDF de projet.
+
+## Mettre à jour une installation existante
+
+Si la base a été créée avant l'ajout des PDF aux projets, exécuter cette requête avant d'envoyer les nouveaux fichiers :
+```sql
+ALTER TABLE projets ADD COLUMN pdf VARCHAR(300) DEFAULT NULL AFTER image;
+```
+Si elle date d'avant la gestion du CV, exécuter aussi les trois `CREATE TABLE IF NOT EXISTS cv_...` à la fin de `setup.sql`.
 
 ## Fichiers non commités
 
@@ -136,5 +160,8 @@ define('DB_PASS', 'ton_mot_de_passe');
 | `db.php` | Contient les identifiants BDD |
 | `config.ini` | Identifiants BDD (alternative) |
 | `vendor/` | Dépendances Composer, trop lourdes |
-| `uploads/` | Images uploadées, données personnelles |
+| `uploads/` | Images et PDF des projets, envoyés depuis l'admin |
+| `assets/cv/` | CV, données personnelles |
 | `gen_hash.php` | Fichier dangereux, à ne jamais laisser en ligne |
+| `.idea/` | Réglages de l'IDE |
+| `bckup/` | Sauvegardes locales |
