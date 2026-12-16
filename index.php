@@ -97,7 +97,7 @@ $projetsPharesData = $pdo->query($sql)->fetchAll();
                     <h3><?= htmlspecialchars($projet['titre']) ?></h3>
 
                     <article class="tags">
-                        <p>Languages utilisés : </p>
+                        <p>Compétences utilisées : </p>
                         <?php if ($tags !== ''): ?>
                             <?php foreach (array_filter(explode(',', $tags)) as $nomTag): ?>
                                 <p class="tag"><?= htmlspecialchars(trim($nomTag)) ?></p>
@@ -166,7 +166,7 @@ $projetsPharesData = $pdo->query($sql)->fetchAll();
         <img class="modalImage cache" id="modalImage" src="" alt="">
         <h2 id="modalTitre"></h2>
         <section class="modalTags">
-             <p>Languages utilisés : </p>
+             <p>Compétences utilisées : </p>
         </section>
         <article class="modalMeta">
             <span id="modalDate"><i class="bi bi-calendar3"></i> </span>

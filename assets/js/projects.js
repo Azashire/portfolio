@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 modalImage.classList.add('cache');
             }
 
-            modalTags.innerHTML = '<p>Languages utilisés : </p>';
+            modalTags.innerHTML = '<p>Compétences utilisées : </p>';
             if (tags) {
                 tags.split(',').forEach(function (tag) {
                     const tagEl = document.createElement('p');
